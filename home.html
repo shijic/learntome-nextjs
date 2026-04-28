@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#FF6B1A">
+<title>Learntome — Learn anything. Teach anywhere. Earn everywhere.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-orange: #FF6B1A;
+    --brand-orange-light: #FF8A3D;
+    --brand-orange-deep: #E85A0C;
+    --brand-peach: #FFD4B5;
+    --brand-peach-soft: #FFE8D6;
+    --brand-navy: #0A1733;
+    --brand-navy-soft: #1A2547;
+    --brand-yellow: #FFD600;
+    --brand-yellow-deep: #C9A800;
+    --white: #ffffff;
+    --gray-50: #FAFAFA;
+    --gray-100: #F4F4F5;
+    --gray-200: #E4E4E7;
+    --gray-400: #A1A1AA;
+    --gray-500: #71717A;
+    --gray-700: #3F3F46;
+    --success: #10B981;
+    --stripe: #635BFF;
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 2px 8px rgba(10,23,51,0.06);
+    --shadow-md: 0 8px 24px rgba(10,23,51,0.08);
+    --shadow-lg: 0 20px 48px rgba(10,23,51,0.12);
+    --shadow-xl: 0 30px 60px rgba(10,23,51,0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--brand-navy);
+    background: var(--gray-50);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+  input, select, textarea { font-family: inherit; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* === ANNOUNCE BAR === */
+  .announce {
+    background: var(--brand-navy);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .announce strong { color: var(--brand-yellow); font-weight: 800; }
+
+  /* === HEADER (flat sticky bar) === */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 0;
+  }
+  .nav-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: var(--brand-orange);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    position: relative;
+    box-shadow: 0 4px 0 var(--brand-orange-deep);
+    flex-shrink: 0;
+  }
+  .logo-mark img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+  .logo-mark::after {
+    content: ''; position: absolute;
+    bottom: -2px; right: -2px;
+    width: 14px; height: 14px;
+    background: var(--brand-yellow); border-radius: 50%;
+    border: 2px solid var(--white);
+  }
+  .logo-text { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--brand-navy); letter-spacing: -0.5px; line-height: 1; }
+  .logo-text span { color: var(--brand-orange); }
+  .logo-tag { display: block; font-size: 9px; letter-spacing: 2px; font-weight: 700; color: var(--gray-500); margin-top: 4px; }
+  nav.menu { display: flex; gap: 4px; flex: 1; justify-content: center; }
+  nav.menu a {
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    color: var(--brand-navy);
+    font-weight: 600; font-size: 14px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav.menu a:hover { background: var(--brand-peach-soft); color: var(--brand-orange-deep); }
+  nav.menu a.active { background: var(--brand-navy); color: var(--white); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    border: none;
+    display: grid; place-items: center;
+    cursor: pointer;
+    color: var(--brand-navy);
+    transition: all 0.2s;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { background: var(--brand-peach-soft); transform: translateY(-2px); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .cart-badge {
+    position: absolute; top: -2px; right: -2px;
+    background: var(--brand-orange); color: var(--white);
+    font-size: 11px; font-weight: 700;
+    min-width: 20px; height: 20px;
+    padding: 0 5px; border-radius: var(--radius-pill);
+    display: grid; place-items: center;
+    border: 2px solid var(--white);
+  }
+  .cart-badge[data-count="0"] { display: none; }
+
+  /* === MINI CART POPUP === */
+  .cart-menu { position: relative; }
+  .mini-cart {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    width: min(380px, calc(100vw - 32px));
+    max-height: calc(100vh - 100px);
+    display: none;
+    flex-direction: column;
+    z-index: 80;
+    overflow: hidden;
+  }
+  .mini-cart.open { display: flex; }
+  .mini-cart-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--gray-200);
+    flex-shrink: 0;
+  }
+  .mini-cart-head h4 {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--brand-navy);
+  }
+  .mini-cart-count {
+    background: var(--brand-peach-soft);
+    color: var(--brand-orange-deep);
+    font-size: 11px; font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.3px;
+  }
+  .mini-cart-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+  }
+  .mini-cart-body::-webkit-scrollbar { width: 6px; }
+  .mini-cart-body::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 999px; }
+  .mini-cart-item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 12px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .mini-cart-item:hover { background: var(--gray-50); }
+  .mini-cart-thumb {
+    width: 56px; height: 42px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    color: rgba(255,255,255,0.95);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    flex-shrink: 0;
+  }
+  /* Match the rail / mosaic gradient palette so cart thumbs look consistent */
+  .mini-cart-thumb.thumb-1 { background: linear-gradient(135deg, #667EEA, #764BA2); }
+  .mini-cart-thumb.thumb-2 { background: linear-gradient(135deg, #F093FB, #F5576C); }
+  .mini-cart-thumb.thumb-3 { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
+  .mini-cart-thumb.thumb-4 { background: linear-gradient(135deg, #FA709A, #FEE140); }
+  .mini-cart-thumb.thumb-5 { background: linear-gradient(135deg, #43E97B, #38F9D7); }
+  .mini-cart-thumb.thumb-6 { background: linear-gradient(135deg, #FAD961, #F76B1C); }
+  .mini-cart-info { min-width: 0; }
+  .mini-cart-info .title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.3;
+    margin-bottom: 2px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    letter-spacing: -0.2px;
+  }
+  .mini-cart-info .by {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .mini-cart-info .price {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--brand-orange);
+    letter-spacing: -0.3px;
+  }
+  .mini-cart-info .price .was {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--gray-400);
+    text-decoration: line-through;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .mini-cart-remove {
+    background: transparent;
+    border: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gray-400);
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .mini-cart-remove:hover { background: rgba(239, 68, 68, 0.1); color: #DC2626; }
+  .mini-cart-remove svg { width: 14px; height: 14px; }
+  .mini-cart-foot {
+    border-top: 1px solid var(--gray-200);
+    padding: 14px 18px 16px;
+    flex-shrink: 0;
+  }
+  .mini-cart-subtotal {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .mini-cart-subtotal .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-500);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .mini-cart-subtotal .total {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--brand-navy);
+    letter-spacing: -0.5px;
+  }
+  .mini-cart-actions {
+    display: flex; gap: 8px;
+  }
+  .mini-cart-actions .btn-checkout {
+    flex: 1;
+    background: var(--brand-orange);
+    color: var(--white);
+    border: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--brand-orange-deep);
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none;
+  }
+  .mini-cart-actions .btn-checkout:hover { transform: translateY(1px); box-shadow: 0 2px 0 var(--brand-orange-deep); }
+  .mini-cart-actions .btn-checkout svg { width: 13px; height: 13px; }
+  .mini-cart-actions .btn-view {
+    background: var(--gray-100);
+    color: var(--brand-navy);
+    border: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mini-cart-actions .btn-view:hover { background: var(--gray-200); }
+  .mini-cart-empty {
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+  .mini-cart-empty .icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 14px;
+    display: grid; place-items: center;
+    background: var(--brand-peach-soft);
+    color: var(--brand-orange);
+    border-radius: 50%;
+  }
+  .mini-cart-empty .icon svg { width: 26px; height: 26px; }
+  .mini-cart-empty p {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--brand-navy);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .mini-cart-empty .sub {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--gray-500);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .mini-cart-empty a {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--brand-navy);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .mini-cart-empty a:hover { background: var(--brand-orange); }
+  .mini-cart-empty a svg { width: 12px; height: 12px; }
+  .btn-primary {
+    background: var(--brand-navy); color: var(--white);
+    border: none;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    font-weight: 700; font-size: 14px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--brand-navy-soft); transform: translateY(-2px); }
+  .user-menu { position: relative; }
+  .user-trigger {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 14px 6px 6px;
+    background: var(--gray-100);
+    border-radius: var(--radius-pill);
+    cursor: pointer; border: none;
+  }
+  .user-trigger:hover { background: var(--brand-peach-soft); }
+  .user-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-yellow));
+    color: var(--white);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 13px;
+  }
+  .user-name { font-weight: 700; font-size: 13px; }
+  .user-dropdown {
+    position: absolute; top: calc(100% + 12px); right: 0;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    width: 240px; padding: 8px;
+    display: none; z-index: 50;
+  }
+  .user-dropdown.open { display: block; }
+  .user-dropdown a, .user-dropdown button {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    color: var(--brand-navy);
+    font-size: 14px; font-weight: 600;
+    width: 100%; border: none; background: transparent;
+    cursor: pointer; text-align: left;
+  }
+  .user-dropdown a:hover, .user-dropdown button:hover { background: var(--brand-peach-soft); color: var(--brand-orange-deep); }
+  .user-dropdown svg { width: 16px; height: 16px; }
+  .user-dropdown hr { border: none; border-top: 1px solid var(--gray-200); margin: 6px 0; }
+  .user-dropdown .head { padding: 12px 14px 8px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-500); }
+  .menu-trigger { display: none; }
+  .mobile-menu {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--white);
+    padding: 20px 20px 30px; z-index: 90;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .mobile-menu a {
+    display: block; padding: 14px 16px;
+    color: var(--brand-navy);
+    font-weight: 700; font-size: 16px;
+    border-radius: var(--radius-sm);
+  }
+  .mobile-menu a:hover { background: var(--brand-peach-soft); color: var(--brand-orange-deep); }
+
+  /* === HERO === */
+  section.hero {
+    padding: 60px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand-peach-soft);
+    color: var(--brand-orange-deep);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 0 var(--brand-peach);
+  }
+  .hero-eyebrow .pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--brand-orange);
+    box-shadow: 0 0 0 0 rgba(255,107,26,0.4);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,107,26,0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(255,107,26,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,107,26,0); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.98;
+    letter-spacing: -2.5px;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-yellow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+  }
+  .hero h1 .underline-mark {
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 .underline-mark::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: -2px; right: -2px;
+    height: 14px;
+    background: var(--brand-yellow);
+    z-index: -1;
+    border-radius: 4px;
+    transform: rotate(-1deg);
+  }
+  .hero p.lede {
+    font-size: 18px;
+    color: var(--gray-700);
+    line-height: 1.55;
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 38px;
+  }
+  .cta-orange {
+    background: var(--brand-orange);
+    color: var(--white);
+    border: none;
+    padding: 16px 28px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--brand-orange-deep);
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .cta-orange:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--brand-orange-deep); }
+  .cta-orange svg { width: 16px; height: 16px; }
+  .cta-ghost {
+    background: var(--white);
+    color: var(--brand-navy);
+    border: 1.5px solid var(--gray-200);
+    padding: 16px 24px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .cta-ghost:hover { border-color: var(--brand-navy); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .cta-ghost svg { width: 16px; height: 16px; color: var(--brand-orange); }
+
+  .hero-sub-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-sub-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-sub-stat .num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--brand-navy);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .hero-sub-stat .lbl {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Hero mosaic — asymmetric tilted cards */
+  .hero-mosaic {
+    position: relative;
+    height: 540px;
+  }
+  .mosaic-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .mosaic-card:hover { transform: translateY(-6px) rotate(0deg) !important; }
+
+  .mosaic-card-1 {
+    top: 0; right: 0;
+    width: 68%;
+    transform: rotate(2deg);
+    z-index: 3;
+  }
+  .mosaic-card-2 {
+    top: 30%; left: 0;
+    width: 62%;
+    transform: rotate(-3deg);
+    z-index: 2;
+  }
+  .mosaic-card-3 {
+    bottom: 0; right: 6%;
+    width: 50%;
+    transform: rotate(4deg);
+    z-index: 1;
+  }
+  .mosaic-thumb {
+    aspect-ratio: 16/10;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,0.95);
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 800;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .mosaic-card-1 .mosaic-thumb { background: linear-gradient(135deg, #667EEA, #764BA2); }
+  .mosaic-card-2 .mosaic-thumb { background: linear-gradient(135deg, #F093FB, #F5576C); }
+  .mosaic-card-3 .mosaic-thumb { background: linear-gradient(135deg, #FA709A, #FEE140); }
+  .mosaic-rating {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--brand-yellow);
+    color: var(--brand-navy);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 2px 0 var(--brand-yellow-deep);
+  }
+  .mosaic-meta {
+    padding: 14px 16px 16px;
+  }
+  .mosaic-meta h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+  .mosaic-meta .by {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .mosaic-meta .price-row {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .mosaic-meta .now {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--brand-orange);
+  }
+  .mosaic-meta .was {
+    font-size: 12px;
+    color: var(--gray-400);
+    text-decoration: line-through;
+  }
+  .mosaic-floating-pill {
+    position: absolute;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    z-index: 4;
+  }
+  .mosaic-floating-pill svg { width: 16px; height: 16px; color: var(--brand-orange); }
+  .floating-1 { top: 18%; left: -10px; animation: float 4s ease-in-out infinite; }
+  .floating-2 { bottom: 18%; right: -8px; animation: float 4s ease-in-out infinite -2s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* === SOCIAL PROOF STRIP === */
+  .social-strip {
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 22px 0;
+  }
+  .social-row {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .social-row .label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    flex-shrink: 0;
+  }
+  .social-row .logos {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .brand-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--gray-400);
+    letter-spacing: -0.5px;
+    transition: color 0.2s;
+    cursor: default;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-logo:hover { color: var(--brand-navy); }
+  .brand-logo .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* === SECTION HEAD === */
+  .section-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .section-head .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand-peach-soft);
+    color: var(--brand-orange-deep);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(30px, 4.5vw, 48px);
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+  .section-head h2 em {
+    font-style: normal;
+    color: var(--brand-orange);
+  }
+  .section-head p {
+    font-size: 16px;
+    color: var(--gray-700);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+  .section-head.left { text-align: left; max-width: none; margin-bottom: 36px; }
+  .section-head.left p { margin: 0; }
+  .section-head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .section-head-row .text { max-width: 640px; }
+  .section-head-row .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand-peach-soft);
+    color: var(--brand-orange-deep);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-head-row h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -1.2px;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .section-head-row h2 em { font-style: normal; color: var(--brand-orange); }
+  .section-head-row p {
+    font-size: 15px;
+    color: var(--gray-700);
+    line-height: 1.55;
+  }
+  .section-head-row .head-action {
+    flex-shrink: 0;
+  }
+
+  section.block { padding: 80px 0; }
+
+  /* === MAGAZINE CATEGORIES === */
+  .cat-mosaic {
+    display: grid;
+    grid-template-columns: 1.3fr 2fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    height: 540px;
+  }
+  .cat-tile {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: flex-end;
+  }
+  .cat-tile:hover { transform: translateY(-4px); }
+  .cat-tile-featured {
+    grid-row: span 2;
+    background: linear-gradient(135deg, #667EEA, #764BA2);
+  }
+  .cat-tile-1 { background: linear-gradient(135deg, #F093FB, #F5576C); }
+  .cat-tile-2 { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
+  .cat-tile-3 { background: linear-gradient(135deg, #FA709A, #FEE140); }
+  .cat-tile-4 { background: linear-gradient(135deg, #43E97B, #38F9D7); }
+  .cat-tile-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,23,51,0.7) 0%, transparent 60%);
+    transition: background 0.3s;
+  }
+  .cat-tile:hover .cat-tile-overlay { background: linear-gradient(to top, rgba(10,23,51,0.55) 0%, rgba(255,107,26,0.1) 60%); }
+  .cat-tile-content {
+    position: relative; z-index: 2;
+    padding: 22px 24px 24px;
+    color: var(--white);
+    width: 100%;
+  }
+  .cat-tile-featured .cat-tile-content { padding: 32px 32px 32px; }
+  .cat-tile-icon {
+    display: inline-grid; place-items: center;
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .cat-tile-icon svg { width: 22px; height: 22px; }
+  .cat-tile-featured .cat-tile-icon { width: 52px; height: 52px; }
+  .cat-tile-featured .cat-tile-icon svg { width: 26px; height: 26px; }
+  .cat-tile h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .cat-tile-featured h3 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .cat-tile .meta {
+    font-size: 12px;
+    opacity: 0.85;
+    font-weight: 600;
+  }
+  .cat-tile-featured .meta { font-size: 13px; }
+  .cat-tile-arrow {
+    position: absolute;
+    top: 24px; right: 24px;
+    width: 36px; height: 36px;
+    background: var(--white);
+    color: var(--brand-navy);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    z-index: 2;
+    transform: translateX(0) translateY(0);
+    transition: all 0.3s;
+    opacity: 0;
+  }
+  .cat-tile:hover .cat-tile-arrow {
+    opacity: 1;
+    transform: translateX(-2px) translateY(-2px);
+  }
+  .cat-tile-arrow svg { width: 16px; height: 16px; }
+  .cat-tile-featured-tag {
+    position: absolute;
+    top: 28px; left: 28px;
+    background: var(--brand-yellow);
+    color: var(--brand-navy);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 0 var(--brand-yellow-deep);
+    z-index: 3;
+  }
+
+  /* === FEATURED COURSES (scroll rail) === */
+  .scroll-rail-wrap {
+    position: relative;
+  }
+  .scroll-rail {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 22px;
+    scrollbar-width: none;
+  }
+  .scroll-rail::-webkit-scrollbar { display: none; }
+  .rail-card {
+    flex: 0 0 calc(33.33% - 12px);
+    min-width: 320px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    scroll-snap-align: start;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .rail-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .rail-thumb {
+    aspect-ratio: 16/10;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,0.95);
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 800;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .rt-1 { background: linear-gradient(135deg, #667EEA, #764BA2); }
+  .rt-2 { background: linear-gradient(135deg, #F093FB, #F5576C); }
+  .rt-3 { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
+  .rt-4 { background: linear-gradient(135deg, #FA709A, #FEE140); }
+  .rt-5 { background: linear-gradient(135deg, #43E97B, #38F9D7); }
+  .rt-6 { background: linear-gradient(135deg, #FAD961, #F76B1C); }
+  .rail-tag {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--brand-orange);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 0 var(--brand-orange-deep);
+  }
+  .rail-tag.bestseller { background: var(--brand-yellow); color: var(--brand-navy); box-shadow: 0 2px 0 var(--brand-yellow-deep); }
+  .rail-rating {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: rgba(10,23,51,0.85);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .rail-rating svg { width: 11px; height: 11px; color: var(--brand-yellow); }
+  .rail-body {
+    padding: 18px 20px 20px;
+  }
+  .rail-cat {
+    font-size: 11px;
+    color: var(--brand-orange);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .rail-body h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .rail-by {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .rail-meta-row {
+    display: flex; gap: 12px;
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .rail-meta-row span { display: inline-flex; align-items: center; gap: 4px; }
+  .rail-meta-row svg { width: 11px; height: 11px; }
+  .rail-foot {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 12px;
+    border-top: 1px dashed var(--gray-200);
+  }
+  .rail-foot .price-now {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--brand-navy);
+    letter-spacing: -0.5px;
+  }
+  .rail-foot .price-was {
+    font-size: 13px;
+    color: var(--gray-400);
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+  .rail-foot .add-btn {
+    background: var(--brand-navy);
+    color: var(--white);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .rail-foot .add-btn:hover { background: var(--brand-orange); transform: scale(1.08); }
+  .rail-foot .add-btn svg { width: 14px; height: 14px; }
+
+  .rail-controls {
+    position: absolute;
+    top: -56px; right: 0;
+    display: flex;
+    gap: 8px;
+  }
+  .rail-arrow {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    cursor: pointer;
+    display: grid; place-items: center;
+    color: var(--brand-navy);
+    transition: all 0.2s;
+  }
+  .rail-arrow:hover { border-color: var(--brand-orange); color: var(--brand-orange); transform: translateY(-2px); }
+  .rail-arrow svg { width: 14px; height: 14px; }
+
+  /* === DUAL TRACK (LEARN / TEACH) === */
+  .dual-tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .track {
+    border-radius: var(--radius-lg);
+    padding: 44px 38px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .track-learn {
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-deep));
+    box-shadow: 0 16px 40px rgba(255,107,26,0.3);
+  }
+  .track-teach {
+    background: linear-gradient(135deg, var(--brand-navy), var(--brand-navy-soft));
+    box-shadow: 0 16px 40px rgba(10,23,51,0.3);
+  }
+  .track::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .track-learn::before { background: radial-gradient(circle, rgba(255,214,0,0.3) 0%, transparent 70%); }
+  .track-teach::before { background: radial-gradient(circle, rgba(255,107,26,0.2) 0%, transparent 70%); }
+
+  .track-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .track-teach .track-eyebrow { color: var(--brand-yellow); background: rgba(255,214,0,0.12); }
+  .track h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .track h3 em {
+    font-style: normal;
+    color: var(--brand-yellow);
+  }
+  .track-learn h3 em { color: var(--brand-yellow); }
+  .track > p.lede {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    max-width: 380px;
+    position: relative;
+  }
+  .track-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    display: grid; place-items: center;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .track-teach .step-num { background: var(--brand-yellow); color: var(--brand-navy); border-color: var(--brand-yellow); }
+  .step-body h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .step-body p {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+  .track-cta {
+    background: var(--white);
+    color: var(--brand-orange-deep);
+    border: none;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+    position: relative;
+    text-decoration: none;
+  }
+  .track-cta:hover { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.15); }
+  .track-cta svg { width: 14px; height: 14px; }
+  .track-teach .track-cta { background: var(--brand-yellow); color: var(--brand-navy); }
+
+  .track-payout {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(255,255,255,0.2);
+    font-size: 12px;
+    opacity: 0.85;
+    position: relative;
+  }
+  .track-payout strong { color: var(--brand-yellow); font-weight: 800; }
+  .track-payout .stripe-tag {
+    color: var(--brand-yellow);
+    font-style: italic;
+    font-weight: 800;
+  }
+
+  /* === INSTRUCTOR SHOWCASE === */
+  .instr-rail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 22px;
+    scrollbar-width: none;
+  }
+  .instr-rail::-webkit-scrollbar { display: none; }
+  .instr-card {
+    flex: 0 0 280px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 28px 24px 24px;
+    text-align: center;
+    scroll-snap-align: start;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .instr-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .instr-avatar {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    color: var(--white);
+    display: grid; place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    margin: 0 auto 14px;
+    border: 3px solid var(--brand-yellow);
+    box-shadow: var(--shadow-md);
+  }
+  .ia-1 { background: linear-gradient(135deg, var(--brand-orange), var(--brand-yellow)); }
+  .ia-2 { background: linear-gradient(135deg, #667EEA, #764BA2); }
+  .ia-3 { background: linear-gradient(135deg, #F093FB, #F5576C); }
+  .ia-4 { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
+  .ia-5 { background: linear-gradient(135deg, #43E97B, #38F9D7); }
+  .ia-6 { background: linear-gradient(135deg, #FAD961, #F76B1C); }
+  .instr-card h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+  .instr-card .role {
+    font-size: 11px;
+    color: var(--brand-orange);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+  }
+  .instr-card .stats-mini {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gray-200);
+  }
+  .stats-mini-item .num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--brand-navy);
+  }
+  .stats-mini-item .lbl {
+    font-size: 10px;
+    color: var(--gray-500);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* === STATS BAND (yellow) === */
+  .stats-band {
+    background: var(--brand-yellow);
+    color: var(--brand-navy);
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-band::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -50px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,107,26,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .stats-band::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; right: -50px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(10,23,51,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    position: relative;
+  }
+  .stat-block {
+    text-align: center;
+  }
+  .stat-block .num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-block .num em {
+    font-style: normal;
+    color: var(--brand-orange-deep);
+  }
+  .stat-block .lbl {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--brand-navy);
+    opacity: 0.7;
+  }
+
+  /* === TESTIMONIAL SPOTLIGHT === */
+  .testi-spotlight {
+    background: var(--brand-navy);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 56px 56px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .testi-spotlight::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -100px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(255,107,26,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .testi-spotlight::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255,214,0,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .testi-quote-mark {
+    font-family: var(--font-display);
+    font-size: 100px;
+    font-weight: 800;
+    line-height: 0.6;
+    color: var(--brand-yellow);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .testi-quote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.6vw, 30px);
+    letter-spacing: -0.6px;
+    line-height: 1.35;
+    max-width: 720px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .testi-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+  .testi-author .avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-yellow));
+    color: var(--white);
+    display: grid; place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    border: 2px solid var(--brand-yellow);
+  }
+  .testi-author .name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .testi-author .role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+  .testi-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 36px;
+    position: relative;
+  }
+  .testi-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .testi-dot.active {
+    background: var(--brand-yellow);
+    width: 28px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* === STRIPE CALLOUT === */
+  .stripe-callout {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 44px 48px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stripe-callout::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(99,91,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .stripe-callout-text { position: relative; z-index: 2; }
+  .stripe-callout .eyebrow-stripe {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99,91,255,0.1);
+    color: var(--stripe);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .stripe-callout .eyebrow-stripe strong { font-style: italic; font-weight: 800; }
+  .stripe-callout h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(26px, 3.5vw, 36px);
+    letter-spacing: -1.2px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .stripe-callout h3 em {
+    font-style: normal;
+    color: var(--stripe);
+  }
+  .stripe-callout p {
+    font-size: 15px;
+    color: var(--gray-700);
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+  .split-card {
+    background: linear-gradient(135deg, var(--brand-peach-soft), var(--brand-peach));
+    border-radius: var(--radius-md);
+    padding: 28px 30px;
+    position: relative;
+    z-index: 2;
+  }
+  .split-card .split-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brand-orange-deep);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .split-card .split-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 56px;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: var(--brand-navy);
+    margin-bottom: 4px;
+  }
+  .split-card .split-num em {
+    font-style: normal;
+    color: var(--brand-orange);
+  }
+  .split-card .split-sub {
+    font-size: 13px;
+    color: var(--brand-navy);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .split-bar {
+    background: rgba(10,23,51,0.1);
+    height: 12px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .split-fill {
+    height: 100%;
+    width: 85%;
+    background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+    border-radius: var(--radius-pill);
+  }
+  .split-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-navy);
+  }
+  .split-legend .lt { color: var(--gray-500); }
+
+  /* === NEWSLETTER CTA === */
+  .newsletter-cta {
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-deep));
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 52px 56px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .newsletter-cta::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255,214,0,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .newsletter-cta::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(10,23,51,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .newsletter-cta .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand-yellow);
+    color: var(--brand-navy);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 0 var(--brand-yellow-deep);
+    position: relative;
+  }
+  .newsletter-cta h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -1.2px;
+    line-height: 1.05;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .newsletter-cta p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-bottom: 24px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    background: var(--white);
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-md);
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: 12px 18px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    color: var(--brand-navy);
+    font-weight: 500;
+  }
+  .newsletter-form input::placeholder { color: var(--gray-400); }
+  .newsletter-form button {
+    background: var(--brand-navy);
+    color: var(--white);
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s;
+  }
+  .newsletter-form button:hover { background: var(--brand-orange); transform: translateY(-1px); }
+  .newsletter-form button svg { width: 13px; height: 13px; }
+  .newsletter-trust {
+    margin-top: 16px;
+    font-size: 12px;
+    opacity: 0.8;
+    position: relative;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--brand-navy);
+    color: var(--white);
+    padding: 70px 0 28px;
+    margin-top: 60px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  .footer-brand p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.7; margin: 18px 0 22px; max-width: 320px; }
+  .social-row-foot { display: flex; gap: 10px; }
+  .social-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: grid; place-items: center;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--brand-orange); transform: translateY(-3px); }
+  .social-btn svg { width: 16px; height: 16px; }
+  .footer-col h5 {
+    font-family: var(--font-display);
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: var(--brand-yellow);
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    padding: 6px 0;
+  }
+  .footer-col a:hover { color: var(--brand-orange); padding-left: 4px; transition: all 0.2s; }
+  .footer-newsletter input {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-pill);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .footer-newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+  .footer-newsletter button {
+    width: 100%;
+    background: var(--brand-orange);
+    color: var(--white);
+    border: none;
+    padding: 12px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--brand-orange-deep);
+  }
+  .footer-bar {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    display: flex; justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bar a { color: rgba(255,255,255,0.5); margin-left: 18px; }
+  .footer-bar a:hover { color: var(--brand-orange); }
+
+  /* === TOAST === */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: var(--brand-navy); color: var(--white);
+    padding: 14px 24px; border-radius: var(--radius-pill);
+    font-weight: 600; font-size: 14px;
+    box-shadow: var(--shadow-lg); z-index: 300;
+    display: flex; align-items: center; gap: 10px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: calc(100vw - 32px);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast svg { width: 18px; height: 18px; color: var(--success); }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 1100px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hero-mosaic { height: 460px; max-width: 560px; margin: 0 auto; }
+    .cat-mosaic { grid-template-columns: 1fr 1fr; height: auto; }
+    .cat-tile-featured { grid-column: span 2; grid-row: auto; aspect-ratio: 21/9; }
+    .cat-tile { aspect-ratio: 4/3; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    .footer-newsletter { grid-column: span 3; max-width: 480px; }
+  }
+  @media (max-width: 850px) {
+    nav.menu, .nav-actions .btn-primary { display: none; }
+    .menu-trigger { display: grid; }
+    section.block { padding: 60px 0; }
+    .section-head { margin-bottom: 32px; }
+    .dual-tracks { grid-template-columns: 1fr; }
+    .stripe-callout { grid-template-columns: 1fr; padding: 32px; }
+    .testi-spotlight { padding: 40px 28px; }
+    .testi-quote-mark { font-size: 80px; margin-bottom: 12px; }
+    .newsletter-cta { padding: 40px 28px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid .footer-brand { grid-column: span 2; }
+    .footer-grid .footer-newsletter { grid-column: span 2; }
+    .rail-card { min-width: 280px; flex: 0 0 80%; }
+    .instr-card { flex: 0 0 240px; }
+    .rail-controls { display: none; }
+    /* Prevent iOS Safari from zooming on focus (inputs need ≥16px) */
+    .newsletter-form input, .footer-newsletter input { font-size: 16px; }
+  }
+  @media (max-width: 600px) {
+    header { padding: 12px 0; top: 0; }
+    .nav-wrap { padding: 0 16px; gap: 10px; }
+    .logo-tag { display: none; }
+    .logo-text { font-size: 18px; }
+    .logo-mark { width: 36px; height: 36px; border-radius: 10px; }
+    .icon-btn { width: 38px; height: 38px; }
+    .icon-btn svg { width: 17px; height: 17px; }
+    .container { padding: 0 16px; }
+    .user-name { display: none; }
+    .user-trigger { padding: 4px; background: transparent; }
+    section.block { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; }
+    section.hero { padding: 40px 0 60px; }
+    .hero-mosaic { height: 380px; }
+    .mosaic-card-1 { width: 78%; }
+    .mosaic-card-2 { width: 70%; }
+    .mosaic-card-3 { width: 58%; }
+    .mosaic-floating-pill { display: none; }
+    .hero-ctas { gap: 10px; }
+    .hero-ctas .cta-orange, .hero-ctas .cta-ghost { flex: 1 1 auto; justify-content: center; padding: 14px 22px; font-size: 14px; }
+    .hero-sub-stats { gap: 22px; }
+    .hero-sub-stat .num { font-size: 24px; }
+    .cat-mosaic { grid-template-columns: 1fr; }
+    .cat-tile-featured { grid-column: auto; aspect-ratio: 16/10; }
+    .cat-tile-featured .cat-tile-content { padding: 22px 22px 22px; }
+    .cat-tile-featured h3 { font-size: 24px; }
+    .cat-tile-featured-tag { top: 18px; left: 18px; }
+    .cat-tile-arrow { display: none; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .stat-block .num { font-size: clamp(34px, 9vw, 44px); }
+    .testi-spotlight { padding: 36px 22px; border-radius: var(--radius-md); }
+    .testi-quote-mark { font-size: 64px; margin-bottom: 8px; }
+    .testi-quote { font-size: 18px; margin-bottom: 24px; }
+    .testi-author .avatar { width: 48px; height: 48px; font-size: 16px; }
+    .stripe-callout { padding: 28px 22px; border-radius: var(--radius-md); gap: 24px; }
+    .split-card { padding: 22px 20px; }
+    .split-card .split-num { font-size: 44px; }
+    .newsletter-cta { padding: 36px 22px; border-radius: var(--radius-md); }
+    .newsletter-cta p { font-size: 14px; margin-bottom: 18px; }
+    .newsletter-form { flex-direction: column; padding: 10px; gap: 6px; border-radius: var(--radius-md); }
+    .newsletter-form input { width: 100%; padding: 12px 14px; font-size: 16px; text-align: center; }
+    .newsletter-form button { width: 100%; justify-content: center; padding: 14px; font-size: 14px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 36px; }
+    .footer-grid .footer-brand, .footer-grid .footer-newsletter { grid-column: auto; }
+    footer { padding: 50px 0 24px; }
+    .footer-bar { flex-direction: column; align-items: flex-start; }
+    .footer-bar a { margin-left: 0; margin-right: 14px; }
+    .track { padding: 32px 26px; }
+    .track h3 { font-size: 26px; }
+    .rail-card { min-width: 260px; flex: 0 0 86%; }
+    .rail-foot .add-btn { width: 40px; height: 40px; }
+    .rail-foot .add-btn svg { width: 16px; height: 16px; }
+    /* Mobile menu — give it room on phones */
+    .mobile-menu { padding: 16px 16px 24px; }
+    .mobile-menu a { font-size: 15px; padding: 12px 14px; }
+    /* Mini-cart goes fixed to viewport on phones so it never clips */
+    .mini-cart {
+      position: fixed;
+      top: 76px;
+      right: 12px;
+      left: 12px;
+      width: auto;
+      max-height: calc(100vh - 100px);
+    }
+    /* Toast position respects bottom safe-area on phones */
+    .toast { bottom: max(16px, env(safe-area-inset-bottom, 16px)); padding: 12px 18px; font-size: 13px; }
+  }
+  @media (max-width: 380px) {
+    .container { padding: 0 14px; }
+    .nav-wrap { gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; }
+    .logo-text { font-size: 16px; }
+    .hero h1 { letter-spacing: -1.5px; }
+    .hero p.lede { font-size: 15px; }
+    .hero-sub-stats { gap: 16px; }
+    .hero-sub-stat .num { font-size: 22px; }
+    .hero-mosaic { height: 320px; }
+    .stat-block .num { font-size: 32px; letter-spacing: -1px; }
+    .cat-tile-featured h3 { font-size: 22px; }
+    .track { padding: 26px 22px; }
+    .track h3 { font-size: 24px; }
+    .testi-quote { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.1s !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-wrap">
+    <a href="home.html" class="logo">
+      <span class="logo-mark">
+        <img src="https://leartome.lon1.digitaloceanspaces.com/wp-content/uploads/2026/03/academy-4.png" alt="Learntome" loading="lazy" />
+      </span>
+      <span>
+        <span class="logo-text">Learn<span>tome</span></span>
+        <span class="logo-tag">LEARN · TEACH · EARN</span>
+      </span>
+    </a>
+    <nav class="menu">
+      <a href="home.html" data-nav="home" class="active">Home</a>
+      <a href="home.html#about" data-nav="about">About</a>
+      <a href="courses.html" data-nav="courses">Courses</a>
+      <a href="home.html#instructors" data-nav="instructors">Instructors</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search" onclick="document.querySelector('.search-input, #searchInput, [type=search]')?.focus()">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+      </button>
+      <div class="cart-menu">
+        <button class="icon-btn" aria-label="Cart" id="openCart" aria-haspopup="true" aria-expanded="false">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.3a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L23 6H6"/><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/></svg>
+          <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+        </button>
+        <div class="mini-cart" id="miniCart" role="dialog" aria-label="Mini cart">
+          <!-- populated by renderMiniCart() -->
+        </div>
+      </div>
+      <a href="#" class="btn-primary" id="signInBtn"><span>Sign In</span></a>
+      <div class="user-menu" id="userMenu" style="display: none;">
+        <button class="user-trigger" id="userTrigger">
+          <span class="user-avatar" id="userAvatar">JD</span>
+          <span class="user-name" id="userNameDisplay">Jane D.</span>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="head">Learning</div>
+          <a href="my-account-a.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> My Courses</a>
+          <a href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 2 3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg> Wishlist</a>
+          <hr/>
+          <div class="head">Teach</div>
+          <a href="instructor-course-builder.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg> Instructor Dashboard</a>
+          <a href="instructor-course-builder.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Create New Course</a>
+          <a href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Earnings &amp; Payouts</a>
+          <hr/>
+          <a href="my-account-a.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Account Settings</a>
+          <button id="signOutBtn"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sign Out</button>
+        </div>
+      </div>
+      <button class="icon-btn menu-trigger" id="mobileMenuBtn" aria-label="Menu">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-head">
+      <strong style="font-family: var(--font-display); font-size: 18px;">Menu</strong>
+      <button class="icon-btn" id="closeMobileMenu" aria-label="Close"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <a href="home.html" class="active">Home</a>
+    <a href="home.html#about">About</a>
+    <a href="courses.html">Courses</a>
+    <a href="home.html#instructors">Instructors</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">
+          <span class="pulse"></span>
+          Spring 2026 · 12,000+ courses
+        </span>
+        <h1>Learn anything. <em>Teach</em><br><span class="underline-mark">anywhere.</span> Earn everywhere.</h1>
+        <p class="lede">The modern learning marketplace where you take world-class courses, launch your own classroom, and get paid instantly. Backed by Stripe.</p>
+        <div class="hero-ctas">
+          <a href="courses.html" class="cta-orange">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+            Browse 12,000+ courses
+          </a>
+          <a href="instructor-course-builder.html" class="cta-ghost">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Become an instructor
+          </a>
+        </div>
+        <div class="hero-sub-stats">
+          <div class="hero-sub-stat">
+            <div class="num">280K+</div>
+            <div class="lbl">Learners</div>
+          </div>
+          <div class="hero-sub-stat">
+            <div class="num">12K+</div>
+            <div class="lbl">Courses</div>
+          </div>
+          <div class="hero-sub-stat">
+            <div class="num">4.8 ★</div>
+            <div class="lbl">Avg rating</div>
+          </div>
+          <div class="hero-sub-stat">
+            <div class="num">85%</div>
+            <div class="lbl">Instructor split</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero mosaic -->
+      <div class="hero-mosaic">
+        <div class="mosaic-floating-pill floating-1">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          New cert earned!
+        </div>
+        <div class="mosaic-floating-pill floating-2">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          $4,820 paid out
+        </div>
+        <article class="mosaic-card mosaic-card-1">
+          <div class="mosaic-thumb">
+            BR
+            <span class="mosaic-rating">⭐ 4.8</span>
+          </div>
+          <div class="mosaic-meta">
+            <h4>Brand Identity Design — Strategy to Style Guide</h4>
+            <div class="by">By Maya Chen · 18.5h</div>
+            <div class="price-row">
+              <span class="now">$89</span>
+              <span class="was">$189</span>
+            </div>
+          </div>
+        </article>
+        <article class="mosaic-card mosaic-card-2">
+          <div class="mosaic-thumb">
+            UX
+            <span class="mosaic-rating">⭐ 4.9</span>
+          </div>
+          <div class="mosaic-meta">
+            <h4>Complete UI/UX Designer Bootcamp</h4>
+            <div class="by">By Sarah Reynolds · 42h</div>
+            <div class="price-row">
+              <span class="now">$49</span>
+              <span class="was">$129</span>
+            </div>
+          </div>
+        </article>
+        <article class="mosaic-card mosaic-card-3">
+          <div class="mosaic-thumb">
+            RX
+            <span class="mosaic-rating">⭐ 4.7</span>
+          </div>
+          <div class="mosaic-meta">
+            <h4>React.js — Complete Guide</h4>
+            <div class="by">By Julia Lin</div>
+            <div class="price-row">
+              <span class="now">$54</span>
+              <span class="was">$139</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📚 Categories</span>
+      <h2>Pick a path. Or wander a few <em>before you do.</em></h2>
+      <p>From design fundamentals to data engineering — every category has top-rated instructors and real projects.</p>
+    </div>
+    <div class="cat-mosaic">
+      <a class="cat-tile cat-tile-featured" href="courses.html?cat=Design">
+        <span class="cat-tile-featured-tag">⭐ MOST POPULAR</span>
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-arrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+        <div class="cat-tile-content">
+          <span class="cat-tile-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </span>
+          <h3>Design &amp; Creative</h3>
+          <div class="meta">2,140 courses · UI/UX, branding, motion, typography</div>
+        </div>
+      </a>
+      <a class="cat-tile cat-tile-1" href="courses.html?cat=Development">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-arrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+        <div class="cat-tile-content">
+          <span class="cat-tile-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <h3>Development</h3>
+          <div class="meta">3,820 courses</div>
+        </div>
+      </a>
+      <a class="cat-tile cat-tile-2" href="courses.html?cat=Business">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-arrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+        <div class="cat-tile-content">
+          <span class="cat-tile-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          </span>
+          <h3>Business</h3>
+          <div class="meta">1,940 courses</div>
+        </div>
+      </a>
+      <a class="cat-tile cat-tile-3" href="courses.html?cat=Marketing">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-arrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+        <div class="cat-tile-content">
+          <span class="cat-tile-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </span>
+          <h3>Marketing</h3>
+          <div class="meta">1,320 courses</div>
+        </div>
+      </a>
+      <a class="cat-tile cat-tile-4" href="courses.html?cat=Photography">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-arrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+        <div class="cat-tile-content">
+          <span class="cat-tile-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </span>
+          <h3>Photo &amp; Video</h3>
+          <div class="meta">980 courses</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COURSES SCROLL RAIL -->
+<section class="block" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="text">
+        <span class="eyebrow">🔥 Hot this week</span>
+        <h2>Courses learners <em>can't put down.</em></h2>
+        <p>Top-rated, freshly updated, and built around real projects you'll actually finish.</p>
+      </div>
+      <div class="head-action">
+        <a href="courses.html" class="cta-ghost">View all courses
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-rail-wrap">
+      <div class="rail-controls">
+        <button class="rail-arrow" id="railLeft" aria-label="Scroll left"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="rail-arrow" id="railRight" aria-label="Scroll right"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="scroll-rail" id="scrollRail">
+
+        <article class="rail-card">
+          <div class="rail-thumb rt-1">
+            UX
+            <span class="rail-tag bestseller">BESTSELLER</span>
+            <span class="rail-rating"><svg fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg> 4.9</span>
+          </div>
+          <div class="rail-body">
+            <div class="rail-cat">Design</div>
+            <h3>Complete UI/UX Designer Bootcamp 2026</h3>
+            <div class="rail-by">By Sarah Reynolds</div>
+            <div class="rail-meta-row">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 42h</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> 156 lessons</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 24K</span>
+            </div>
+            <div class="rail-foot">
+              <div>
+                <span class="price-now">$49</span>
+                <span class="price-was">$129</span>
+              </div>
+              <button class="add-btn" aria-label="Add to cart"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-thumb rt-2">
+            BR
+            <span class="rail-tag">NEW</span>
+            <span class="rail-rating"><svg fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg> 4.8</span>
+          </div>
+          <div class="rail-body">
+            <div class="rail-cat">Design</div>
+            <h3>Brand Identity Design: Strategy to Style Guide</h3>
+            <div class="rail-by">By Maya Chen</div>
+            <div class="rail-meta-row">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 18.5h</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> 64 lessons</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 12K</span>
+            </div>
+            <div class="rail-foot">
+              <div>
+                <span class="price-now">$89</span>
+                <span class="price-was">$189</span>
+              </div>
+              <button class="add-btn" aria-label="Add to cart"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-thumb rt-3">
+            RX
+            <span class="rail-rating"><svg fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg> 4.7</span>
+          </div>
+          <div class="rail-body">
+            <div class="rail-cat">Development</div>
+            <h3>React.js — The Complete 2026 Guide</h3>
+            <div class="rail-by">By Julia Lin</div>
+            <div class="rail-meta-row">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 32h</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> 142 lessons</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 38K</span>
+            </div>
+            <div class="rail-foot">
+              <div>
+                <span class="price-now">$54</span>
+                <span class="price-was">$139</span>
+              </div>
+              <button class="add-btn" aria-label="Add to cart"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-thumb rt-4">
+            PY
+            <span class="rail-tag bestseller">BESTSELLER</span>
+            <span class="rail-rating"><svg fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg> 4.8</span>
+          </div>
+          <div class="rail-body">
+            <div class="rail-cat">Development</div>
+            <h3>Python for Data Science Masterclass</h3>
+            <div class="rail-by">By Marcus Webb</div>
+            <div class="rail-meta-row">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 28h</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> 98 lessons</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 19K</span>
+            </div>
+            <div class="rail-foot">
+              <div>
+                <span class="price-now">$59</span>
+                <span class="price-was">$149</span>
+              </div>
+              <button class="add-btn" aria-label="Add to cart"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-thumb rt-5">
+            LG
+            <span class="rail-rating"><svg fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg> 4.9</span>
+          </div>
+          <div class="rail-body">
+            <div class="rail-cat">Design</div>
+            <h3>Logo Design Masterclass: Sketch to Vector</h3>
+            <div class="rail-by">By James Park</div>
+            <div class="rail-meta-row">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14h</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> 52 lessons</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 8K</span>
+            </div>
+            <div class="rail-foot">
+              <div>
+                <span class="price-now">$74</span>
+                <span class="price-was">$159</span>
+              </div>
+              <button class="add-btn" aria-label="Add to cart"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-thumb rt-6">
+            TY
+            <span class="rail-rating"><svg fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg> 4.7</span>
+          </div>
+          <div class="rail-body">
+            <div class="rail-cat">Design</div>
+            <h3>Typography for Designers: Pairing &amp; Hierarchy</h3>
+            <div class="rail-by">By Elena Rodriguez</div>
+            <div class="rail-meta-row">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 12h</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> 48 lessons</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 6K</span>
+            </div>
+            <div class="rail-foot">
+              <div>
+                <span class="price-now">$59</span>
+                <span class="price-was">$129</span>
+              </div>
+              <button class="add-btn" aria-label="Add to cart"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUAL TRACKS -->
+<section class="block" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">⚙️ How it works</span>
+      <h2>Two ways to win. <em>Pick your side.</em></h2>
+      <p>Whether you're here to learn a new skill or to share what you already know — Learntome is built for both.</p>
+    </div>
+    <div class="dual-tracks">
+      <div class="track track-learn">
+        <span class="track-eyebrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Learn
+        </span>
+        <h3>Skill up <em>at your own pace.</em></h3>
+        <p class="lede">Find your course, complete it on any device, earn a certificate when you're done.</p>
+        <div class="track-steps">
+          <div class="step-row">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Browse 12,000+ courses</h4>
+              <p>Filter by category, level, duration, language — find what fits you in seconds.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Learn at your own pace</h4>
+              <p>HD video, project files, mobile + desktop access. Lifetime access on every course.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Earn verified certificates</h4>
+              <p>Finish the course, claim your certificate, share it on LinkedIn or your portfolio.</p>
+            </div>
+          </div>
+        </div>
+        <a href="courses.html" class="track-cta">
+          Start learning today
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <div class="track-payout">30-day money-back guarantee · No subscription · Lifetime access on every course</div>
+      </div>
+      <div class="track track-teach">
+        <span class="track-eyebrow">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Teach
+        </span>
+        <h3>Turn what you know <em>into income.</em></h3>
+        <p class="lede">Build your course, set your price, get paid instantly via Stripe — and keep 85%.</p>
+        <div class="track-steps">
+          <div class="step-row">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Build with our studio</h4>
+              <p>Drag-drop curriculum, AI lesson drafts, auto-captioned video, free course thumbnails.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Publish to 280K+ learners</h4>
+              <p>We surface your course in catalog search, recommendations, and weekly emails.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Get paid instantly</h4>
+              <p>Stripe Connect deposits to your bank account daily. No invoicing, no chasing.</p>
+            </div>
+          </div>
+        </div>
+        <a href="instructor-course-builder.html" class="track-cta">
+          Become an instructor
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <div class="track-payout">You keep <strong>85%</strong> of every sale · Daily payouts via <span class="stripe-tag">Stripe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORS -->
+<section class="block" style="padding-top: 0;" id="instructors">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="text">
+        <span class="eyebrow">👤 Meet the makers</span>
+        <h2>Instructors who <em>actually do the work.</em></h2>
+        <p>Working designers, engineers, marketers and creators teaching the craft they earn from every day.</p>
+      </div>
+      <div class="head-action">
+        <a href="#" class="cta-ghost">Become an instructor
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="instr-rail">
+      <article class="instr-card">
+        <div class="instr-avatar ia-1">MC</div>
+        <h4>Maya Chen</h4>
+        <div class="role">Senior Brand Designer · 10 yrs</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item">
+            <div class="num">28K</div>
+            <div class="lbl">Students</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4.9</div>
+            <div class="lbl">Rating</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4</div>
+            <div class="lbl">Courses</div>
+          </div>
+        </div>
+      </article>
+      <article class="instr-card">
+        <div class="instr-avatar ia-2">SR</div>
+        <h4>Sarah Reynolds</h4>
+        <div class="role">UX Lead · 12 yrs</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item">
+            <div class="num">62K</div>
+            <div class="lbl">Students</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4.9</div>
+            <div class="lbl">Rating</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">7</div>
+            <div class="lbl">Courses</div>
+          </div>
+        </div>
+      </article>
+      <article class="instr-card">
+        <div class="instr-avatar ia-3">JL</div>
+        <h4>Julia Lin</h4>
+        <div class="role">Staff Engineer · 9 yrs</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item">
+            <div class="num">48K</div>
+            <div class="lbl">Students</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4.7</div>
+            <div class="lbl">Rating</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">5</div>
+            <div class="lbl">Courses</div>
+          </div>
+        </div>
+      </article>
+      <article class="instr-card">
+        <div class="instr-avatar ia-4">JP</div>
+        <h4>James Park</h4>
+        <div class="role">Logo Designer · 14 yrs</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item">
+            <div class="num">14K</div>
+            <div class="lbl">Students</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4.9</div>
+            <div class="lbl">Rating</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">3</div>
+            <div class="lbl">Courses</div>
+          </div>
+        </div>
+      </article>
+      <article class="instr-card">
+        <div class="instr-avatar ia-5">MW</div>
+        <h4>Marcus Webb</h4>
+        <div class="role">Data Scientist · 11 yrs</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item">
+            <div class="num">22K</div>
+            <div class="lbl">Students</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4.8</div>
+            <div class="lbl">Rating</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">2</div>
+            <div class="lbl">Courses</div>
+          </div>
+        </div>
+      </article>
+      <article class="instr-card">
+        <div class="instr-avatar ia-6">ER</div>
+        <h4>Elena Rodriguez</h4>
+        <div class="role">Type Designer · 8 yrs</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item">
+            <div class="num">9K</div>
+            <div class="lbl">Students</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">4.7</div>
+            <div class="lbl">Rating</div>
+          </div>
+          <div class="stats-mini-item">
+            <div class="num">3</div>
+            <div class="lbl">Courses</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND (yellow) -->
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-block">
+        <div class="num">280<em>K+</em></div>
+        <div class="lbl">Active learners</div>
+      </div>
+      <div class="stat-block">
+        <div class="num">12<em>K+</em></div>
+        <div class="lbl">Courses available</div>
+      </div>
+      <div class="stat-block">
+        <div class="num">4.<em>8</em>★</div>
+        <div class="lbl">Average rating</div>
+      </div>
+      <div class="stat-block">
+        <div class="num">$<em>2.4</em>M</div>
+        <div class="lbl">Paid to instructors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL SPOTLIGHT -->
+<section class="block" style="padding-top: 80px;" id="about">
+  <div class="container">
+    <div class="testi-spotlight">
+      <div class="testi-quote-mark">“</div>
+      <p class="testi-quote" id="testiQuote">I'd taken three brand identity courses before this one. None of them clicked. Maya breaks down strategy → identity in a way that finally made sense — and the style guide template went straight into client work the same week.</p>
+      <div class="testi-author">
+        <div class="avatar" id="testiAvatar">SK</div>
+        <div style="text-align: left;">
+          <div class="name" id="testiName">Sarah K.</div>
+          <div class="role" id="testiRole">Freelance designer · Berlin</div>
+        </div>
+      </div>
+      <div class="testi-dots">
+        <button class="testi-dot active" data-i="0" aria-label="Testimonial 1"></button>
+        <button class="testi-dot" data-i="1" aria-label="Testimonial 2"></button>
+        <button class="testi-dot" data-i="2" aria-label="Testimonial 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIPE CALLOUT -->
+<section class="block" style="padding-top: 0;">
+  <div class="container">
+    <div class="stripe-callout">
+      <div class="stripe-callout-text">
+        <span class="eyebrow-stripe">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Powered by <strong>Stripe</strong>
+        </span>
+        <h3>Instant payouts. <em>Zero invoicing.</em></h3>
+        <p>Every sale is processed by Stripe Connect with automatic 85/15 splits. Money lands in your bank daily — no spreadsheets, no chasing, no gotchas.</p>
+        <a href="instructor-course-builder.html" class="cta-orange" style="padding: 14px 24px; font-size: 14px;">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Start earning today
+        </a>
+      </div>
+      <div class="split-card">
+        <div class="split-label">Per $100 in sales</div>
+        <div class="split-num">$<em>85</em></div>
+        <div class="split-sub">to instructors · paid daily via Stripe</div>
+        <div class="split-bar">
+          <div class="split-fill"></div>
+        </div>
+        <div class="split-legend">
+          <span>You keep <strong>85%</strong></span>
+          <span class="lt">Platform 15%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="block" style="padding-top: 0;">
+  <div class="container">
+    <div class="newsletter-cta">
+      <span class="eyebrow">📬 Weekly drop</span>
+      <h2>New courses, every Tuesday.</h2>
+      <p>Hand-picked drops from top instructors, free lessons, and the occasional discount code — straight to your inbox.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="your@email.com" required />
+        <button type="submit">
+          Subscribe
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <div class="newsletter-trust">No spam. Unsubscribe anytime. We don't sell your data — ever.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="logo">
+          <span class="logo-mark"><img src="https://leartome.lon1.digitaloceanspaces.com/wp-content/uploads/2026/03/academy-4.png" alt="Learntome" loading="lazy" /></span>
+          <span><span class="logo-text" style="color: var(--white);">Learn<span style="color: var(--brand-orange);">tome</span></span><span class="logo-tag">LEARN · TEACH · EARN</span></span>
+        </a>
+        <p>The modern learning marketplace. Take or teach world-class courses. Powered by Stripe for secure payments and instant payouts.</p>
+        <div class="social-row-foot">
+          <a href="#" class="social-btn" aria-label="Facebook"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5H15c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12z"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Learn</h5><a href="courses.html">All Courses</a><a href="#">Categories</a><a href="#">Free Lessons</a><a href="#">Bundles</a></div>
+      <div class="footer-col"><h5>Teach</h5><a href="instructor-course-builder.html">Become Instructor</a><a href="#">Resources</a><a href="#">Stripe Payouts</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="home.html#about">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      <div class="footer-col footer-newsletter">
+        <h5>Stay Updated</h5>
+        <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 14px;">Weekly course drops &amp; learning tips.</p>
+        <input type="email" placeholder="your@email.com" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <div>© 2026 Learntome. All rights reserved.</div>
+      <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Saved</span>
+</div>
+
+<script>
+const state = {
+  cart: JSON.parse(localStorage.getItem('lt_cart') || '[]'),
+  user: JSON.parse(localStorage.getItem('lt_user') || 'null'),
+};
+function persist() {
+  try { localStorage.setItem('lt_cart', JSON.stringify(state.cart)); localStorage.setItem('lt_user', JSON.stringify(state.user)); } catch(e){}
+}
+
+// === AUTH ===
+function applyUser() {
+  if (!state.user) {
+    document.getElementById('signInBtn').style.display = '';
+    document.getElementById('userMenu').style.display = 'none';
+    return;
+  }
+  const initials = state.user.name.split(/\s+/).map(n => n[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('userNameDisplay').textContent = state.user.name.split(' ')[0] + ' ' + (state.user.name.split(' ')[1]?.[0] || '') + '.';
+  document.getElementById('signInBtn').style.display = 'none';
+  document.getElementById('userMenu').style.display = 'block';
+}
+applyUser();
+
+document.getElementById('signInBtn').addEventListener('click', e => {
+  e.preventDefault();
+  const name = prompt('Demo sign-in — enter your name:', 'Jane Doe');
+  if (name && name.trim()) {
+    state.user = { name: name.trim(), email: name.toLowerCase().replace(/\s+/g,'.') + '@example.com' };
+    persist();
+    applyUser();
+    showToast('Welcome, ' + state.user.name.split(' ')[0]);
+  }
+});
+
+document.getElementById('userTrigger').addEventListener('click', e => {
+  e.stopPropagation();
+  document.getElementById('userDropdown').classList.toggle('open');
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#userMenu')) document.getElementById('userDropdown').classList.remove('open');
+});
+document.getElementById('signOutBtn').addEventListener('click', () => {
+  state.user = null; persist(); applyUser();
+  document.getElementById('userDropdown').classList.remove('open');
+  showToast('Signed out');
+});
+
+// === MOBILE MENU ===
+document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('closeMobileMenu').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open')));
+
+// === CART ===
+function updateCartBadge() {
+  document.getElementById('cartBadge').textContent = state.cart.length;
+  document.getElementById('cartBadge').dataset.count = state.cart.length;
+  renderMiniCart();
+}
+
+// === MINI CART POPUP ===
+function renderMiniCart() {
+  const el = document.getElementById('miniCart');
+  if (!el) return;
+  if (state.cart.length === 0) {
+    el.innerHTML = `
+      <div class="mini-cart-head">
+        <h4>Your cart</h4>
+      </div>
+      <div class="mini-cart-empty">
+        <div class="icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.3a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L23 6H6"/><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/></svg>
+        </div>
+        <p>Your cart is empty</p>
+        <div class="sub">Add a course to get started.</div>
+        <a href="courses.html">Browse courses
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>`;
+    return;
+  }
+  const subtotal = state.cart.reduce((sum, c) => sum + (c.price || 0), 0);
+  const itemsHtml = state.cart.map(c => `
+    <div class="mini-cart-item" data-id="${c.id}">
+      <div class="mini-cart-thumb ${c.thumbCls || 'thumb-1'}">${c.icon || ''}</div>
+      <div class="mini-cart-info">
+        <div class="title">${c.title}</div>
+        <div class="by">By ${c.instr || '—'}</div>
+        <div class="price">$${c.price}${c.oldPrice ? `<span class="was">$${c.oldPrice}</span>` : ''}</div>
+      </div>
+      <button class="mini-cart-remove" data-remove="${c.id}" aria-label="Remove ${c.title.replace(/"/g, '&quot;')} from cart">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`).join('');
+  el.innerHTML = `
+    <div class="mini-cart-head">
+      <h4>Your cart</h4>
+      <span class="mini-cart-count">${state.cart.length} ${state.cart.length === 1 ? 'item' : 'items'}</span>
+    </div>
+    <div class="mini-cart-body">${itemsHtml}</div>
+    <div class="mini-cart-foot">
+      <div class="mini-cart-subtotal">
+        <span class="label">Subtotal</span>
+        <span class="total">$${subtotal}</span>
+      </div>
+      <div class="mini-cart-actions">
+        <a href="checkout.html" class="btn-view">View cart</a>
+        <a href="checkout.html" class="btn-checkout">
+          Checkout
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>`;
+  // Wire remove buttons
+  el.querySelectorAll('[data-remove]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = btn.dataset.remove;
+      state.cart = state.cart.filter(x => x.id !== id);
+      persist();
+      updateCartBadge();
+    });
+  });
+}
+
+const cartBtn = document.getElementById('openCart');
+const miniCart = document.getElementById('miniCart');
+cartBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const isOpen = miniCart.classList.toggle('open');
+  cartBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!e.target.closest('.cart-menu') && miniCart.classList.contains('open')) {
+    miniCart.classList.remove('open');
+    cartBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+// Close on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && miniCart.classList.contains('open')) {
+    miniCart.classList.remove('open');
+    cartBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+updateCartBadge();
+
+// === ADD TO CART (rail cards) ===
+const railCourses = [
+  { id: 'c1', title: 'Complete UI/UX Designer Bootcamp', instr: 'Sarah Reynolds', price: 49, oldPrice: 129, thumbCls: 'thumb-1', icon: 'UX' },
+  { id: 'c2', title: 'Brand Identity Design: Strategy to Style Guide', instr: 'Maya Chen', price: 89, oldPrice: 189, thumbCls: 'thumb-2', icon: 'BR' },
+  { id: 'c3', title: 'React.js — The Complete Guide', instr: 'Julia Lin', price: 54, oldPrice: 139, thumbCls: 'thumb-3', icon: 'RX' },
+  { id: 'c4', title: 'Python for Data Science Masterclass', instr: 'Marcus Webb', price: 59, oldPrice: 149, thumbCls: 'thumb-4', icon: 'PY' },
+  { id: 'c5', title: 'Logo Design Masterclass', instr: 'James Park', price: 74, oldPrice: 159, thumbCls: 'thumb-5', icon: 'LG' },
+  { id: 'c6', title: 'Typography for Designers', instr: 'Elena Rodriguez', price: 59, oldPrice: 129, thumbCls: 'thumb-6', icon: 'TY' },
+];
+document.querySelectorAll('.rail-card .add-btn').forEach((btn, i) => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const course = railCourses[i];
+    if (state.cart.some(x => x.id === course.id)) {
+      showToast('Already in cart');
+      return;
+    }
+    state.cart.push(course);
+    persist();
+    updateCartBadge();
+    showToast('Added to cart');
+  });
+});
+
+// === SCROLL RAIL ARROWS ===
+const rail = document.getElementById('scrollRail');
+document.getElementById('railLeft').addEventListener('click', () => rail.scrollBy({ left: -360, behavior: 'smooth' }));
+document.getElementById('railRight').addEventListener('click', () => rail.scrollBy({ left: 360, behavior: 'smooth' }));
+
+// === TESTIMONIAL CAROUSEL ===
+const testimonials = [
+  {
+    quote: "I'd taken three brand identity courses before this one. None of them clicked. Maya breaks down strategy → identity in a way that finally made sense — and the style guide template went straight into client work the same week.",
+    name: 'Sarah K.',
+    role: 'Freelance designer · Berlin',
+    initials: 'SK'
+  },
+  {
+    quote: "I made my first $1,000 on Learntome a week after launching. Stripe payouts hit my account daily, and the studio handles all the boring parts so I can focus on filming. The 85% split actually means something here.",
+    name: 'David L.',
+    role: 'Photography instructor · Austin',
+    initials: 'DL'
+  },
+  {
+    quote: "From total beginner to landing my first React role in eleven weeks. Julia's course is the most practical thing I've ever paid for online — and I've paid for a lot.",
+    name: 'Priya M.',
+    role: 'Junior dev · Bangalore',
+    initials: 'PM'
+  }
+];
+let currentTesti = 0;
+function setTestimonial(i) {
+  const t = testimonials[i];
+  const quoteEl = document.getElementById('testiQuote');
+  quoteEl.style.opacity = '0';
+  setTimeout(() => {
+    quoteEl.textContent = t.quote;
+    document.getElementById('testiName').textContent = t.name;
+    document.getElementById('testiRole').textContent = t.role;
+    document.getElementById('testiAvatar').textContent = t.initials;
+    quoteEl.style.opacity = '1';
+  }, 200);
+  document.querySelectorAll('.testi-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  currentTesti = i;
+}
+document.querySelectorAll('.testi-dot').forEach((dot, i) => {
+  dot.addEventListener('click', () => setTestimonial(i));
+});
+// Auto-rotate every 7 seconds
+setInterval(() => setTestimonial((currentTesti + 1) % testimonials.length), 7000);
+document.getElementById('testiQuote').style.transition = 'opacity 0.2s';
+
+// === NEWSLETTER ===
+document.getElementById('newsletterForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  if (input.value) {
+    showToast('You\'re subscribed! Check your inbox.');
+    input.value = '';
+  }
+});
+
+// === TOAST ===
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+</script>
+
+</body>
+</html>
